@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Report Card | Student Management System{% endblock %}
+{% block content %}
+<div class="report-actions"><a class="btn secondary" href="{{ url_for('students') }}">← Back</a><button class="btn" onclick="window.print()">Print Report Card</button></div>
+<div class="report-card"><div class="report-brand"><div class="report-logo">S</div><div><p>STUDENT MANAGEMENT SYSTEM</p><h1>Academic Report Card</h1></div><div class="report-status {{ 'pass' if result == 'PASS' else 'fail' }}">{{ result }}</div></div>
+<div class="report-student"><div><span>Student Name</span><strong>{{ student.name }}</strong></div><div><span>Registration No.</span><strong>{{ student.reg_no }}</strong></div><div><span>Class</span><strong>{{ student.class_name }}</strong></div><div><span>Section</span><strong>{{ student.section }}</strong></div></div>
+<table class="report-table"><thead><tr><th>Subject</th><th>Marks Obtained</th><th>Maximum Marks</th></tr></thead><tbody><tr><td>Mathematics</td><td>{{ student.maths }}</td><td>100</td></tr><tr><td>Physics</td><td>{{ student.physics }}</td><td>100</td></tr><tr><td>Biology</td><td>{{ student.biology }}</td><td>100</td></tr><tr><td>English</td><td>{{ student.english }}</td><td>100</td></tr><tr><td>Python</td><td>{{ student.python }}</td><td>100</td></tr></tbody><tfoot><tr><th>Total</th><th>{{ total }}</th><th>500</th></tr></tfoot></table>
+<div class="report-summary"><div><span>Percentage</span><strong>{{ "%.2f"|format(percentage) }}%</strong></div><div><span>Grade</span><strong>{{ grade }}</strong></div><div><span>Final Result</span><strong>{{ result }}</strong></div></div><div class="report-note"><strong>Result Note:</strong> A student passes when the overall percentage is at least 33% and each subject has at least 33 marks.</div></div>
+{% endblock %}
